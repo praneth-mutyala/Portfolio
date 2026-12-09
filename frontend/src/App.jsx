@@ -1,22 +1,41 @@
-import { Route, Routes } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Home from './pages/Home'
-import Experience from './pages/Experience'
-import Projects from './pages/Projects'
-import Skills from './pages/Skills'
-import Contact from './pages/Contact'
+import { useEffect } from 'react'
+import Nav from './components/Nav'
+import Footer from './components/Footer'
+import Hero from './sections/Hero'
+import Work from './sections/Work'
+import Projects from './sections/Projects'
+import Capabilities from './sections/Capabilities'
+import About from './sections/About'
+import Contact from './sections/Contact'
+import { useReveal } from './hooks/useReveal'
 
 function App() {
+  useReveal()
+
+  // The browser's own jump-to-#hash runs before React renders the sections, so redo it once mounted.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/skills" element={<Skills />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-text focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
+      >
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero />
+        <Work />
+        <Projects />
+        <Capabilities />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
     </>
   )
 }

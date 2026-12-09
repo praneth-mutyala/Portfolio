@@ -1,65 +1,127 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #0a0e14;
-  --color-surface: #111722;
-  --color-border: #1f2733;
-  --color-text: #9ca3af;
-  --color-text-h: #f3f4f6;
-  --color-accent: #22d3ee;
-
-  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
 }
 
+/* Colour tokens. Light is the default; dark follows the system preference. */
 :root {
-  color-scheme: dark;
+  --bg: #fafaf7;
+  --surface: #f2f1ec;
+  --text: #18181b;
+  --muted: #5b5b63;
+  --line: #e4e2db;
+  --accent: #b4532a;
 }
 
-body {
-  margin: 0;
-  font: 18px/145% var(--font-sans);
-  letter-spacing: 0.18px;
-  color: var(--color-text);
-  background: var(--color-bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0e;
+    --surface: #181816;
+    --text: #ededE8;
+    --muted: #a1a19a;
+    --line: #2a2a27;
+    --accent: #e0875e;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  min-height: 100svh;
-  box-sizing: border-box;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  color: var(--color-text-h);
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-p {
-  margin: 0;
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
-code {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 135%;
-  display: inline-flex;
-  border-radius: 4px;
-  padding: 4px 8px;
-  color: var(--color-text-h);
-  background: var(--color-surface);
+/*
+ * Scroll reveal. Content is visible by default; the hidden start state only
+ * applies once JS has marked <html data-reveal-ready>, so a script failure
+ * never leaves content invisible. Stagger with style="--reveal-index: n".
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-ready] .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 500ms var(--ease-out-soft),
+      transform 500ms var(--ease-out-soft);
+    transition-delay: calc(var(--reveal-index, 0) * 60ms);
+  }
+
+  [data-reveal-ready] .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
