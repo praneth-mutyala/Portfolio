@@ -15,7 +15,7 @@ export const profile = {
   // Confirmed as the public address (the résumé's pranethm65@gmail.com is not used on the site).
   email: 'saipranethm@gmail.com',
   location: 'New Jersey',
-  resumeUrl: `${import.meta.env.BASE_URL}Praneth-Mutyala-Resume.docx`,
+  resumeUrl: `${import.meta.env.BASE_URL}Praneth-Mutyala-Resume.pdf`,
 }
 
 export const socials = [
